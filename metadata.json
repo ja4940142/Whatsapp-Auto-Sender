@@ -1,0 +1,5 @@
+{
+  "name": "WhatsApp Auto Sender",
+  "description": "A tool to send automated WhatsApp messages with configurable intervals and limits.",
+  "requestFramePermissions": []
+}

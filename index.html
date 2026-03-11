@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Auto Sender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WhatsApp Auto Sender</h1>
+            <div id="connection-status" class="status-badge">Initializing...</div>
+        </header>
+
+        <main>
+            <section id="login-section" class="card">
+                <h2>1. Connection</h2>
+                <div id="qr-container">
+                    <p>Wait for QR code...</p>
+                    <img id="qr-code" src="" alt="QR Code" style="display:none;">
+                </div>
+                <div id="ready-message" style="display:none;">
+                    <p class="success">✓ Connected and Ready</p>
+                </div>
+            </section>
+
+            <section id="config-section" class="card">
+                <h2>2. Configuration</h2>
+                
+                <div class="form-group">
+                    <label for="numbers">Phone Numbers (Comma separated)</label>
+                    <textarea id="numbers" placeholder="e.g. 1234567890, 0987654321"></textarea>
+                    <small>Include country code without + (e.g. 15551234567)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="messages">Messages (One per line, random one will be picked)</label>
+                    <textarea id="messages" placeholder="Hello!&#10;Hi there!&#10;Greetings!"></textarea>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label for="interval">Interval (Minutes)</label>
+                        <input type="number" id="interval" value="1" min="0.1" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="limit">Send Limit (Messages)</label>
+                        <input type="number" id="limit" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="pauseTime">Pause Time (Minutes)</label>
+                        <input type="number" id="pauseTime" value="10" min="1">
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="start-btn" class="btn-primary">Start Sending</button>
+                    <button id="stop-btn" class="btn-danger" disabled>Stop</button>
+                </div>
+            </section>
+
+            <section id="stats-section" class="card">
+                <h2>3. Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="label">Total Numbers:</span>
+                        <span id="total-numbers">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Messages Sent:</span>
+                        <span id="sent-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Current Status:</span>
+                        <span id="current-status" class="status-text">Idle</span>
+                    </div>
+                </div>
+                <div id="progress-bar-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
